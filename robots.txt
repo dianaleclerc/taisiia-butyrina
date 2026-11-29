@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /_print/
+Disallow: /_og/
+Sitemap: https://dianaleclerc.github.io/taisiia-butyrina/sitemap.xml
