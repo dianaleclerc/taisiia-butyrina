@@ -102,19 +102,26 @@
   });
 })();
 
-// ───────── Reel (Design Drop × Gessi): autoplay muted in view, sound toggle ─────────
+// ───────── Reel (Design Drop × Gessi): autoplay muted in view; button shows the CURRENT sound state ─────────
 (function () {
   document.querySelectorAll('video.reel').forEach(function (v) {
     var btn = v.parentElement.querySelector('.reel-sound');
-    v.muted = true;
+    function sync() {
+      if (!btn) return;
+      var on = !v.muted && v.volume > 0;
+      btn.textContent = on ? '🔊 Sound on' : '🔇 Sound off';
+      btn.setAttribute('aria-pressed', String(on));
+      btn.setAttribute('aria-label', on ? 'Sound is on. Mute the reel' : 'Sound is off. Turn on sound');
+    }
+    v.muted = true; sync();
     new IntersectionObserver(function (en) { en[0].isIntersecting ? v.play().catch(function () {}) : v.pause(); }, { threshold: 0.35 }).observe(v);
     if (btn) btn.addEventListener('click', function () {
       v.muted = !v.muted;
-      if (!v.muted) { v.play().catch(function () {}); }
-      btn.textContent = v.muted ? '🔊 Sound on' : '🔇 Sound off';
-      btn.setAttribute('aria-pressed', String(!v.muted));
+      if (!v.muted && v.volume === 0) v.volume = 1;
+      if (!v.muted) v.play().catch(function () {});
+      sync();
     });
-    v.addEventListener('volumechange', function () { if (btn) { btn.textContent = v.muted ? '🔊 Sound on' : '🔇 Sound off'; btn.setAttribute('aria-pressed', String(!v.muted)); } });
+    v.addEventListener('volumechange', sync);
   });
 })();
 
