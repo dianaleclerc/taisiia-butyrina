@@ -101,3 +101,28 @@
     });
   });
 })();
+
+// ───────── Reel (Design Drop × Gessi): autoplay muted in view, sound toggle ─────────
+(function () {
+  document.querySelectorAll('video.reel').forEach(function (v) {
+    var btn = v.parentElement.querySelector('.reel-sound');
+    v.muted = true;
+    new IntersectionObserver(function (en) { en[0].isIntersecting ? v.play().catch(function () {}) : v.pause(); }, { threshold: 0.35 }).observe(v);
+    if (btn) btn.addEventListener('click', function () {
+      v.muted = !v.muted;
+      if (!v.muted) { v.play().catch(function () {}); }
+      btn.textContent = v.muted ? '🔊 Sound on' : '🔇 Sound off';
+      btn.setAttribute('aria-pressed', String(!v.muted));
+    });
+    v.addEventListener('volumechange', function () { if (btn) { btn.textContent = v.muted ? '🔊 Sound on' : '🔇 Sound off'; btn.setAttribute('aria-pressed', String(!v.muted)); } });
+  });
+})();
+
+// ───────── Arriving with a hash (e.g. "All work" → /#work): land on the section reliably on phones ─────────
+(function () {
+  if (!location.hash) return;
+  var id = decodeURIComponent(location.hash.slice(1));
+  var go = function () { var el = document.getElementById(id); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY); };
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  go(); requestAnimationFrame(go); setTimeout(go, 250); window.addEventListener('load', function () { setTimeout(go, 50); });
+})();
