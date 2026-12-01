@@ -606,6 +606,9 @@ html, body { overflow-x: clip; }
 .cv-co { font-family: var(--serif); font-weight: 700; font-size: clamp(20px, 1.7vw, 26px); letter-spacing: -0.02em; line-height: 1.15; }
 .cv-role { font-size: var(--fs-m); font-weight: 500; }
 .cv-meta { margin-left: auto; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cv-bullets { margin-top: 10px; display: grid; gap: 6px; max-width: 72ch; }
+.cv-bullets li { position: relative; padding-left: 18px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.cv-bullets li::before { content: ''; position: absolute; left: 2px; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 .cv-desc { margin-top: 8px; font-size: 14px; line-height: 1.55; color: var(--muted); max-width: 72ch; }
 .cv-bottom { display: grid; grid-template-columns: 1fr; gap: clamp(32px, 5vw, 80px); margin-top: clamp(48px, 6vw, 88px); }
 .cv-bottom.with-lang { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
