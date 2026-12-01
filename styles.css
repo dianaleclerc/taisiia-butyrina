@@ -217,7 +217,6 @@ figcaption { margin-top: 14px; font-size: 15px; color: var(--ink-2); line-height
 
   .about-teaser { padding-block: clamp(56px, 8vw, 140px) clamp(80px, 12vw, 180px); border-top: 1px solid var(--line); }
   .about-photo { grid-column: 1 / span 4; aspect-ratio: 4 / 5; }
-  .about-photo img { filter: grayscale(1) contrast(1.05); }
   .about-copy { grid-column: 6 / span 7; display: flex; flex-direction: column; gap: 28px; align-self: end; }
   .about-more { align-self: flex-start; font-size: var(--fs-s); }
   @media (max-width: 860px) {
@@ -359,7 +358,6 @@ figcaption { margin-top: 14px; font-size: 15px; color: var(--ink-2); line-height
   .ab-title { grid-column: 1 / -1; font-family: var(--serif); font-size: var(--fs-xxl); line-height: 0.95; letter-spacing: -0.03em; }
   .ab-title .italic { color: var(--muted); }
   .ab-photo { grid-column: 1 / span 5; aspect-ratio: 4 / 5; margin-top: clamp(24px, 5vw, 72px); }
-  .ab-photo img { filter: grayscale(1) contrast(1.05); }
   .ab-intro { grid-column: 7 / span 6; align-self: end; display: flex; flex-direction: column; gap: 24px; }
   @media (max-width: 860px) { .ab-photo { grid-column: 1 / span 10; } .ab-intro { grid-column: 1 / -1; } }
 
